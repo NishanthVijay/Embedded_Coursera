@@ -43,42 +43,106 @@ void main()
 /* Print statistics */
 void print_statistics(unsigned char *array, unsigned int length)
 {
-    
+    printf("Maximum : %d\n", find_maximum(array, length));
+    printf("Minimum : %d\n", find_minimum(array, length));
+    printf("Mean    : %d\n", find_mean(array, length));
+    printf("Median  : %d\n", find_median(array, length));
 }
 
 /* Print array */
 void print_array(unsigned char *array, unsigned int length)
 {
-    
+    unsigned int i;
+
+    for (i = 0; i < length; i++)
+    {
+        printf("%3d ", array[i]);
+
+        if ((i + 1) % 8 == 0)
+        {
+            printf("\n");
+        }
+    }
+    printf("\n");
 }
 
 /* Find median */
 unsigned char find_median(unsigned char *array, unsigned int length)
 {
-    
+    if (length % 2 == 0)
+    {
+        return (array[length / 2 - 1] + array[length / 2]) / 2;
+    }
+    else
+    {
+        return array[length / 2];
+    }
 }
 
 /* Find mean */
 unsigned char find_mean(unsigned char *array, unsigned int length)
 {
-    
+    unsigned int i;
+    unsigned int sum = 0;
+
+    for (i = 0; i < length; i++)
+    {
+        sum += array[i];
+    }
+
+    return (unsigned char)(sum / length);
 }
 
 /* Find maximum */
 unsigned char find_maximum(unsigned char *array, unsigned int length)
 {
-    
+    unsigned int i;
+    unsigned char max = array[0];
+
+    for (i = 1; i < length; i++)
+    {
+        if (array[i] > max)
+        {
+            max = array[i];
+        }
+    }
+
+    return max;
 }
 
 /* Find minimum */
 unsigned char find_minimum(unsigned char *array, unsigned int length)
 {
-    
+    unsigned int i;
+    unsigned char min = array[0];
+
+    for (i = 1; i < length; i++)
+    {
+        if (array[i] < min)
+        {
+            min = array[i];
+        }
+    }
+
+    return min;
 }
 
 /* Sort array in descending order */
 void sort_array(unsigned char *array, unsigned int length)
 {
-    
+    unsigned int i, j;
+    unsigned char temp;
+
+    for (i = 0; i < length - 1; i++)
+    {
+        for (j = i + 1; j < length; j++)
+        {
+            if (array[j] > array[i])
+            {
+                temp = array[i];
+                array[i] = array[j];
+                array[j] = temp;
+            }
+        }
     }
 }
