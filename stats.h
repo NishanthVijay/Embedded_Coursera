@@ -1,40 +1,82 @@
 /******************************************************************************
  * Copyright (C) 2017 by Alex Fosdick - University of Colorado
  *
- * Redistribution, modification or use of this software in source or binary
- * forms is permitted as long as the files maintain this copyright. Users are 
- * permitted to modify this and use it to learn about the field of embedded
- * software. Alex Fosdick and the University of Colorado are not liable for any
- * misuse of this material. 
+ * @file stats.h
+ * @brief Functions for performing statistical analysis on an array.
+ *
+ * This file contains function declarations and documentation for computing
+ * minimum, maximum, mean, median, sorting, and printing array statistics.
+ *
+ * @author Nishanth Vijay
+ * @date July 2026
  *
  *****************************************************************************/
-/**
- * @file <Add File Name> 
- * @brief <Add Brief Description Here >
- *
- * <Add Extended Description Here>
- *
- * @author <Add FirsName LastName>
- * @date <Add date >
- *
- */
-#ifndef __STATS_H__
-#define __STATS_H__
 
-/* Add Your Declarations and Function Comments here */ 
+#ifndef STATS_H
+#define STATS_H
 
 /**
- * @brief <Add Brief Description of Function Here>
+ * @brief Prints the statistics of an array.
  *
- * <Add Extended Description Here>
+ * Displays the minimum, maximum, mean, and median values.
  *
- * @param <Add InputName> <add description here>
- * @param <Add InputName> <add description here>
- * @param <Add InputName> <add description here>
- * @param <Add InputName> <add description here>
- *
- * @return <Add Return Informaiton here>
+ * @param array Pointer to the data array.
+ * @param length Size of the array.
  */
+void print_statistics(unsigned char *array, unsigned int length);
 
+/**
+ * @brief Prints all elements of an array.
+ *
+ * @param array Pointer to the data array.
+ * @param length Size of the array.
+ */
+void print_array(unsigned char *array, unsigned int length);
 
-#endif /* __STATS_H__ */
+/**
+ * @brief Finds the median value of an array.
+ *
+ * The array should be sorted before calling this function.
+ *
+ * @param array Pointer to the data array.
+ * @param length Size of the array.
+ * @return Median value.
+ */
+unsigned char find_median(unsigned char *array, unsigned int length);
+
+/**
+ * @brief Calculates the mean value of an array.
+ *
+ * @param array Pointer to the data array.
+ * @param length Size of the array.
+ * @return Mean value.
+ */
+unsigned char find_mean(unsigned char *array, unsigned int length);
+
+/**
+ * @brief Finds the maximum value in an array.
+ *
+ * @param array Pointer to the data array.
+ * @param length Size of the array.
+ * @return Maximum value.
+ */
+unsigned char find_maximum(unsigned char *array, unsigned int length);
+
+/**
+ * @brief Finds the minimum value in an array.
+ *
+ * @param array Pointer to the data array.
+ * @param length Size of the array.
+ * @return Minimum value.
+ */
+unsigned char find_minimum(unsigned char *array, unsigned int length);
+
+/**
+ * @brief Sorts an array from largest to smallest.
+ *
+ * @param array Pointer to the data array.
+ * @param length Size of the array.
+ */
+void sort_array(unsigned char *array, unsigned int length);
+
+#endif /* STATS_H */
